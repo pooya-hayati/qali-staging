@@ -50,18 +50,32 @@ while (have_posts()) {
 		}
 	}
 ?>
-	<section class="section section-hero section-full">
-		<div class="section-wrapper">
-			<div class="container-fluid">
-				<div class="section-header">
-					<h2 class="section-title" data-animate="fadeInUp"><?= str_replace(['<p>', '</p>'], '', wpautop($hero['title'])) ?></h2>
-					<h3 class="section-subtitle" data-animate="fadeInUp" data-delay="500"><?= str_replace(['<p>', '</p>'], '', wpautop($hero['subtitle'])) ?></h3>
-					<div class="section-nav" data-animate="fadeInUp">
-						<a href="<?= get_post_type_archive_link('product') ?>" class="section-btn button button-fill-light"><?= __('See All', LANG_STRING) ?></a>
-					</div>
-				</div>
-			</div>
+	<?php
+	// Sina design (Dec 2026): split hero. The image comes from the page's Hero > Image field
+	// in wp-admin when set, otherwise Sina's art. This is the homepage's only H1.
+	$hero_img_id = !empty($hero['image']) ? (int) $hero['image'] : 0;
+	?>
+	<section class="sina-hero">
+		<div class="sina-hero-text">
+			<h1>
+				<small class="sina-eyebrow"><?= __('Handmade Persian rugs', LANG_STRING) ?></small>
+				<span><?= __('Art,', LANG_STRING) ?></span>
+				<span><?= __('underfoot.', LANG_STRING) ?></span>
+			</h1>
+			<p><?= __('Discover handmade Persian rugs, from the bold geometry of a kilim to the fine lines of a knotted medallion.', LANG_STRING) ?></p>
+			<a href="<?= get_post_type_archive_link('product') ?>" class="sina-cta"><?= __('Shop handmade rugs', LANG_STRING) ?></a>
 		</div>
+		<figure class="sina-hero-art">
+			<?php if ($hero_img_id) { ?>
+				<?= wp_get_attachment_image($hero_img_id, 'full', false, ['fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 670px) 100vw, 56vw']) ?>
+			<?php } else { ?>
+				<picture>
+					<source media="(max-width:670px)" srcset="<?= URL_ASSETS ?>/img/sina/hero-mobile.webp">
+					<img src="<?= URL_ASSETS ?>/img/sina/hero.webp" alt="<?= esc_attr__('Red Persian rugs rolled together, their floral borders and handwoven pile catching the light', LANG_STRING) ?>" fetchpriority="high" width="640" height="432">
+				</picture>
+			<?php } ?>
+			<figcaption class="sina-photolabel"><?= __('A study in weave', LANG_STRING) ?></figcaption>
+		</figure>
 	</section>
 	<section class="section section-featured">
 		<div class="section-wrapper">
@@ -84,7 +98,7 @@ while (have_posts()) {
 			</div>
 		</div>
 	</section>
-	<section class="section section-collection">
+	<section class="section section-collection" id="collections">
 		<div class="section-wrapper">
 			<div class="container-fluid">
 				<div class="section-body">
@@ -155,18 +169,21 @@ while (have_posts()) {
 			</div>
 		</div>
 	</section>
-	<section class="section section-intro section-full section-overlay section-covered">
-		<img src="<?= image_link($meta['intro']['image'], 'full') ?>" alt="<?= SITE_NAME ?>" class="section-bg">
-		<div class="section-wrapper">
-			<div class="container-fluid">
-				<div class="section-header">
-					<h2 class="section-title" data-animate="fadeInUp"><?= str_replace(['<p>', '</p>'], '', wpautop($meta['intro']['title'])) ?></h2>
-					<h3 class="section-subtitle" data-animate="fadeInUp" data-delay="500"><?= str_replace(['<p>', '</p>'], '', wpautop($meta['intro']['subtitle'])) ?></h3>
-					<div class="section-nav" data-animate="fadeInUp">
-						<a href="<?= get_permalink(get_page_by_path('rug-is-art')) ?>" class="section-btn button button-fill-light"><?= __('Browse it', LANG_STRING) ?></a>
-					</div>
-				</div>
-			</div>
+	<?php
+	// Sina design (Dec 2026): "Rug is Art" story panel replaces the full-bleed photo band.
+	// Title/subtitle still come from the page's Intro fields when set.
+	$intro_title    = trim(wp_strip_all_tags($meta['intro']['title'] ?? ''));
+	$intro_subtitle = trim(wp_strip_all_tags($meta['intro']['subtitle'] ?? ''));
+	?>
+	<section class="sina-story" id="craft">
+		<div class="sina-story-art">
+			<img src="<?= URL_ASSETS ?>/img/sina/woven-fragment.svg" alt="<?= esc_attr__('Qali’s woven flower illustration', LANG_STRING) ?>" width="160" height="270" loading="lazy">
+		</div>
+		<div class="sina-story-text">
+			<div class="sina-kicker"><?= __('The house of Qali', LANG_STRING) ?></div>
+			<h2><?= esc_html($intro_title !== '' ? $intro_title : __('Rug is Art.', LANG_STRING)) ?></h2>
+			<p><?= esc_html($intro_subtitle !== '' ? $intro_subtitle : __('Look closely at a border, a knot, a change of colour. These are the details that give each handmade rug its own character.', LANG_STRING)) ?></p>
+			<a href="<?= get_permalink(get_page_by_path('rug-is-art')) ?>" class="sina-underline"><?= __('Explore the exhibition', LANG_STRING) ?></a>
 		</div>
 	</section>
 	<section class="section section-banner section-overlay section-covered" data-animate="fadeIn">

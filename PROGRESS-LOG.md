@@ -1405,3 +1405,20 @@ Deleted both temporary scripts after use, confirmed each 404s. Zero console erro
 **Deliverable updated:** `qali-combination-seo-audit.xlsx`/`.csv` regenerated with corrected noindex values (432 of 813 rows now noindexed, up from 147) and a new section in the Summary sheet documenting this fix and the threshold clarification above.
 
 Deployed via SFTP (paramiko): `themes/qali/App/Controller/Shop.php`. Committed to git alongside this log entry, pushed to `origin/main`.
+
+## 63. Restyled the theme with Sina's "Qali — The Rug Gallery" v18 design (PR, not yet deployed).
+
+**Ask (Pooya, 19 Dec 2026):** put Sina's new design on dev.qali.art but keep everything already built. Sina's export is a static Python/Cloudflare site (own URLs, 304-product catalogue), so it was **not** copied over; only its look was ported onto `themes/qali`.
+
+**Changed**
+- `assets/css/sina.css` (new, enqueued after `main.css` in `App/Setup/AppEnqueue.php`): paper background `#faf8f4`, ink `#2d1717`, brand-guide colour tokens, header, homepage hero, Rug is Art panel, card/chip typography, dark footer.
+- `assets/css/main.css`: hardcoded old reds/browns swapped for the brand-guide values (`#780000→#7f0000`, `#ac1f1f→#b02a2a`, `#220e0e→#2d1717`, `#400707→#490c0c`, `#b7927a→#ba9780`). Closes the "tokens differ from brand guide" open item.
+- `templates/header/header-main.php`: Sina's header (rose top bar, Shop rugs / Collections / Rug is Art left, logo centre, Contact us + icon search/wishlist/cart/account right). Same `#header`, `.user-nav` and `*-toggle` classes and `<strong>` counters, so `main.js`, `shop.js`, `wishlist.js` work unchanged; sidebar menu kept. Header height kept at ~100px desktop / ~81px mobile so every existing fixed-header offset (breadcrumbs, page headers) still clears it.
+- `page-home.php`: split hero ("Handmade Persian rugs / Art, underfoot.") as the homepage's first and only H1 (the page had none before); image = page Hero > Image field if set, else Sina's `hero.webp` (143 KB vs the old oversized hero). Intro photo band replaced by Sina's Rug is Art story panel (lion/woven art), still reading the Intro title/subtitle fields when filled. Carousel section got `id="collections"` for the header link.
+- `assets/img/sina/`: Sina's hero images, lion, wordmarks, woven-fragment art.
+
+**Not touched:** chained filter URLs, 301s, noindex/canonical, titles/meta, chip rows logic, 5-col 3:4 white cards, Show More, security fixes, category templates.
+
+**Verified:** `php -l` clean on all changed PHP. Rendered header, homepage and footer through a stub harness with the real theme CSS/JS in Playwright at 1440px and 390px; menu toggle and sticky header work; no theme JS errors. **Not verified live**: this session could not reach dev.qali.art (network policy) and has no SFTP credentials, so nothing was deployed. Category/product pages only get colour/typography changes and still need a live look after deploy.
+
+Git tag `pre-sina-restyle` created locally on 470402e (= main before this work) but could not be pushed from this session.

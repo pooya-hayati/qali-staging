@@ -1,0 +1,644 @@
+/*
+ * Qali — Sina design layer (Dec 2026)
+ * Loaded after main.css. Ports the look of Sina's "Qali — The Rug Gallery" v18
+ * (paper background, brand-guide reds, Ampersand + General Sans, split hero,
+ * Rug is Art story panel, dark footer) onto the existing WordPress theme.
+ * Markup hooks, SEO templates, filters and card grid sizes are unchanged.
+ */
+
+:root {
+  --paper: #faf8f4;
+  --ink: #2d1717;
+  --rose: #490c0c;
+  --red: #7f0000;
+  --rule: #d9d2c9;
+  --soft: #eeeae3;
+  --muted: #6c625e;
+  --pad: clamp(20px, 4.5vw, 88px);
+  --display: "FH Ampersand Display", Georgia, serif;
+  /* Total kept at the old header's ~100px (desktop) / ~81px (mobile) so every
+     existing offset for the fixed header (breadcrumbs, page headers) still clears it. */
+  --header-top-h: 26px;
+  --header-main-h: 74px;
+  --header-h: calc(var(--header-top-h) + var(--header-main-h));
+
+  /* Brand guide (VSG v1.00) values */
+  --color-CarpetRed: #7f0000;
+  --color-SealBrown: #2d1717;
+  --color-Thunderbird: #b02a2a;
+  --color-BulgarianRose: #490c0c;
+  --color-Mushroom: #ba9780;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b02a2a !important;
+  outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+
+#header {
+  padding: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+body:not(.nav-opened) #header.sticky {
+  padding: 0;
+  background: var(--paper);
+  box-shadow: 0 2px 6px rgba(45, 23, 23, 0.08);
+}
+
+.header-top {
+  height: var(--header-top-h);
+  background: var(--rose);
+  color: #fff6eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--pad);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.header-top a {
+  color: inherit;
+}
+
+.header-top a:hover {
+  color: #e6c9b6;
+}
+
+.header-top-places {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: none;
+}
+
+.header-top-places i {
+  display: inline-block;
+  height: 1px;
+  width: 22px;
+  background: #c7a999;
+}
+
+#header .header-main {
+  height: var(--header-main-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 var(--pad);
+}
+
+#header .logo {
+  justify-self: center;
+  display: block;
+  position: static;
+  transform: none;
+}
+
+#header .logo > img,
+body.nav-opened #header.sticky .logo > img,
+body #header:not(.sticky) .logo > img {
+  height: 40px;
+  filter: none !important;
+}
+
+#header .user-nav {
+  gap: 26px;
+  align-items: center;
+}
+
+#header .user-nav > li:nth-child(3) {
+  margin-right: 0;
+}
+
+#header .user-nav-end {
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+#header .user-nav > li > a,
+#header .user-nav > li > button {
+  filter: none !important;
+  color: var(--ink) !important;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+#header .user-nav > li > a:hover,
+#header .user-nav > li > button:hover {
+  color: var(--red) !important;
+}
+
+#header .user-nav-start > li:not(.nav-toggle) > a:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+#header .user-nav svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#header .user-nav-end > li:not(.contact-link) > a,
+#header .nav-toggle > button {
+  width: 42px;
+  height: 44px;
+  justify-content: center;
+}
+
+#header .nav-toggle > button {
+  width: 30px;
+  justify-content: flex-start;
+}
+
+#header .nav-toggle > button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#header .contact-link {
+  margin-right: 10px;
+}
+
+#header .contact-link > a {
+  border: 1px solid var(--red);
+  padding: 12px 15px;
+  font-weight: 550 !important;
+  line-height: 1;
+}
+
+#header .contact-link > a:hover {
+  background: var(--red);
+  color: #fff !important;
+}
+
+#header .user-nav > li > a strong {
+  background: var(--red) !important;
+  color: #fff !important;
+  transform: translate(10%, -10%) !important;
+  font-size: 11px;
+  height: 18px;
+  padding: 0 6px;
+}
+
+#header .user-nav > li > a strong:empty {
+  display: none;
+}
+
+/* Sidebar menu opens below the header */
+#sidebar {
+  padding-top: calc(var(--header-h) + 40px);
+  background: var(--ink);
+}
+
+/* ---------- Shared type ---------- */
+
+.sina-eyebrow,
+.sina-kicker {
+  font: 550 12px/1.4 "General Sans", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sina-kicker {
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.sina-underline {
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+}
+
+.sina-underline:hover {
+  color: var(--red);
+}
+
+/* ---------- Homepage hero ---------- */
+
+.sina-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  min-height: 545px;
+  margin-top: var(--header-h);
+  background: var(--rose);
+  color: #fff3e6;
+}
+
+.sina-hero-text {
+  padding: 48px 6% 52px var(--pad);
+  align-self: center;
+  position: relative;
+  z-index: 1;
+}
+
+.sina-hero h1 {
+  font: 300 clamp(74px, 8.8vw, 158px)/0.86 var(--display);
+  letter-spacing: -0.052em;
+  margin: 0 0 26px;
+  color: #fff3e6;
+}
+
+.sina-hero h1 span {
+  display: block;
+}
+
+.sina-hero h1 .sina-eyebrow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #e6c9b6;
+  margin-bottom: 26px;
+}
+
+.sina-hero h1 .sina-eyebrow:before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+.sina-hero-text > p {
+  max-width: 360px;
+  color: #f1dfd2;
+  line-height: 1.55;
+  font-size: 16px;
+  margin: 0;
+}
+
+.sina-cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 29px;
+  min-height: 48px;
+  padding: 14px 24px;
+  background: #f8ecde;
+  border: 1px solid #f8ecde;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.sina-cta:hover {
+  filter: brightness(0.92);
+  color: var(--ink);
+}
+
+.sina-hero-art {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  min-height: 100%;
+  background: #5e201e;
+}
+
+.sina-hero-art picture,
+.sina-hero-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sina-hero-art:after {
+  content: "";
+  position: absolute;
+  inset: 65% 0 0;
+  background: linear-gradient(transparent, #21100c66);
+  pointer-events: none;
+}
+
+.sina-photolabel {
+  position: absolute;
+  bottom: 24px;
+  right: var(--pad);
+  z-index: 1;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+
+.sina-photolabel:before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: #fff;
+}
+
+/* The section after the hero keeps its own spacing (main.css assumed a full-viewport hero). */
+.sina-hero + .section .section-wrapper {
+  padding-top: 60px !important;
+}
+
+/* ---------- Homepage "Rug is Art" story panel ---------- */
+
+.sina-story {
+  margin: 0 var(--pad) 72px;
+  background: #eadfce;
+  display: grid;
+  grid-template-columns: 36% 64%;
+  align-items: center;
+  overflow: hidden;
+}
+
+.sina-story-art {
+  height: 320px;
+  display: grid;
+  place-items: center;
+}
+
+.sina-story-art img {
+  height: 270px;
+  width: auto;
+}
+
+.sina-story-text {
+  padding: 40px 12% 40px 8%;
+  border-left: 1px solid #bea78e;
+}
+
+.sina-story h2 {
+  font: 300 clamp(44px, 4.4vw, 80px)/1.02 var(--display);
+  letter-spacing: -0.042em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sina-story p {
+  max-width: 56ch;
+  margin: 14px 0 20px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ---------- Sections, titles, cards ---------- */
+
+.section-featured {
+  background: var(--paper);
+}
+
+.section-title {
+  color: var(--ink);
+}
+
+.section-subtitle {
+  color: var(--muted);
+}
+
+.product-card-title {
+  font: 300 clamp(20px, 1.5vw, 26px)/1.1 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.product-card-title:hover,
+.product-card-title:hover > a {
+  color: var(--red);
+}
+
+.product-card-price,
+.product-card-size {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.product-card-btn {
+  background-color: var(--rose);
+  text-transform: none;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+/* Narrow-by chips: Sina's outlined pills */
+.next-filter-chip {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.next-filter-chip:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Footer ---------- */
+
+/* Keeps the old breathing room above the footer (main.css padding-top) on paper,
+   then the dark band starts. */
+#footer {
+  --footer-gap: 100px;
+  padding-top: var(--footer-gap);
+  margin-top: auto;
+  background: linear-gradient(var(--paper) 0 var(--footer-gap), var(--ink) var(--footer-gap));
+  color: #f5eee4;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.footer-top {
+  background: var(--ink);
+  padding: 35px 0;
+}
+
+.footer-top .footer-logo img {
+  filter: brightness(0) invert(1);
+}
+
+.footer-top,
+.footer-top a,
+.footer-bottom,
+.footer-bottom a {
+  color: #f5eee4;
+}
+
+.footer-bottom {
+  background: var(--ink);
+  border-top: 1px solid rgba(245, 238, 228, 0.15);
+  padding: 16px 0;
+  font-size: 13px;
+}
+
+.footer-top a:hover,
+.footer-bottom a:hover {
+  color: #e6c9b6;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 1600px) {
+  .sina-hero {
+    min-height: 650px;
+  }
+}
+
+@media (max-width: 991px) {
+  .sina-hero {
+    min-height: 485px;
+    grid-template-columns: 45% 55%;
+  }
+
+  .sina-hero h1 {
+    font-size: clamp(68px, 9vw, 90px);
+  }
+
+  .sina-hero-text {
+    padding-right: 20px;
+  }
+
+  #header .user-nav-start {
+    gap: 15px;
+  }
+
+  #header .user-nav-start > li.collections-link,
+  #header .user-nav-start > li.art-link {
+    display: none;
+  }
+}
+
+@media (max-width: 670px) {
+  :root {
+    --header-top-h: 24px;
+    --header-main-h: 57px;
+  }
+
+  .header-top {
+    font-size: 11px;
+    padding: 0 11px;
+  }
+
+  #header .header-main {
+    padding: 0 11px;
+  }
+
+  #header .logo > img {
+    height: 32px;
+  }
+
+  #header .user-nav-start > li.shop-toggle,
+  #header .contact-link,
+  #header .account-toggle {
+    display: none;
+  }
+
+  #header .user-nav-end > li:not(.contact-link) > a {
+    width: 36px;
+  }
+
+  .sina-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .sina-hero-text {
+    padding: 30px var(--pad) 27px;
+  }
+
+  .sina-hero h1 {
+    font-size: clamp(58px, 12.8vw, 84px);
+    line-height: 0.96;
+    margin-bottom: 16px;
+  }
+
+  .sina-hero h1 .sina-eyebrow {
+    margin-bottom: 16px;
+    font-size: 11px;
+  }
+
+  .sina-hero h1 span {
+    display: inline;
+  }
+
+  .sina-hero h1 span + span:before {
+    content: " ";
+  }
+
+  .sina-cta {
+    margin-top: 18px;
+    padding: 10px 18px;
+  }
+
+  .sina-hero-art {
+    height: clamp(220px, 60vw, 340px);
+  }
+
+  .sina-photolabel {
+    bottom: 12px;
+  }
+
+  .sina-story {
+    grid-template-columns: 28% 72%;
+    margin-bottom: 36px;
+  }
+
+  .sina-story-art {
+    height: 230px;
+  }
+
+  .sina-story-art img {
+    width: 85%;
+    height: 190px;
+  }
+
+  .sina-story-text {
+    padding: 22px 17px;
+  }
+
+  .sina-story h2 {
+    font-size: 35px;
+  }
+
+  .sina-story p {
+    font-size: 14px;
+  }
+
+  #footer {
+    --footer-gap: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sina-hero *,
+  .sina-story * {
+    transition: none !important;
+  }
+}
