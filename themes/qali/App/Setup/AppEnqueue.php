@@ -72,6 +72,14 @@ class AppEnqueue extends Enqueue
                 'ver'     => THEME_VERSION,
             ],
             [
+                // Sina design layer (Dec 2026): loaded after main so it can override it.
+                'name'    => 'sina',
+                'address' => 'css/sina',
+                'loop'    => true,
+                'rtl'     => false,
+                'ver'     => THEME_VERSION,
+            ],
+            [
                 'name'    => 'fw-rtl',
                 'address' => 'css/fw.rtl.min',
                 'loop'    => true,

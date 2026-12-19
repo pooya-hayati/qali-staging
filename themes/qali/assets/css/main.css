@@ -5,11 +5,11 @@ Author URI: http://mohammadz.com/
 @charset "UTF-8";
 
 :root {
-  --color-CarpetRed: #780000;
-  --color-SealBrown: #220e0e;
-  --color-Thunderbird: #ac1f1f;
-  --color-BulgarianRose: #400707;
-  --color-Mushroom: #b7927a;
+  --color-CarpetRed: #7f0000;
+  --color-SealBrown: #2d1717;
+  --color-Thunderbird: #b02a2a;
+  --color-BulgarianRose: #490c0c;
+  --color-Mushroom: #ba9780;
   --color-White: #fff;
   --color-Black: #000;
 
@@ -865,7 +865,7 @@ body:not(.nav-opened) #header.sticky .user-nav>li>button {
    paired with rgba(Mushroom, .35/.45/.55) live against a light and a dark
    rug — picked 14px + .45 as the clearest "soft rounded tint" without
    looking either sharp-cornered or like an undefined blob. Color is
-   rgba() off --color-Mushroom (#b7927a), the closest existing warm-neutral
+   rgba() off --color-Mushroom (#ba9780), the closest existing warm-neutral
    token in the palette, rather than a new hardcoded hex. */
 .product-card-wishlist-badge {
   position: absolute;
@@ -1610,14 +1610,14 @@ body:not(.nav-opened) #header.sticky .user-nav>li>button {
 }
 
 .show-more-btn.button-fill-primary {
-  background-color: #780000;
-  border-color: #780000;
+  background-color: #7f0000;
+  border-color: #7f0000;
   background-image: none;
 }
 
 .show-more-btn.button-fill-primary:hover {
-  background-color: #ac1f1f;
-  border-color: #ac1f1f;
+  background-color: #b02a2a;
+  border-color: #b02a2a;
   color: var(--color-White);
 }
 
@@ -2213,8 +2213,8 @@ body:not(.nav-opened) #header.sticky .user-nav>li>button {
 
 /* Chip rows (pa_* archive pages, single-attribute or chained, and product_cat category pages —
    up to 3 rows: Origin, Color, Shape). Pill shape and hover color reuse .page-header-filter-active
-   .filter-tag's / .show-more-btn's own established language (40px pill radius, #780000 ->
-   #ac1f1f on hover) rather than new values. */
+   .filter-tag's / .show-more-btn's own established language (40px pill radius, #7f0000 ->
+   #b02a2a on hover) rather than new values. */
 .page-header-chip-rows-wrap {
   margin-top: 24px;
 }
@@ -2269,7 +2269,7 @@ body:not(.nav-opened) #header.sticky .user-nav>li>button {
 }
 
 .next-filter-chip:hover {
-  background-color: #780000;
+  background-color: #7f0000;
   color: var(--color-White);
 }
 
@@ -2333,7 +2333,7 @@ body:not(.nav-opened) #header.sticky .user-nav>li>button {
 
 .next-filter-chip:hover .next-filter-chip-thumb {
   border-color: var(--color-White);
-  box-shadow: 0 0 0 1px #780000;
+  box-shadow: 0 0 0 1px #7f0000;
 }
 
 /* .next-filter-chip's own `display: inline-flex` (author CSS) would otherwise override the
@@ -2355,8 +2355,8 @@ body:not(.nav-opened) #header.sticky .user-nav>li>button {
 }
 
 .next-filter-chip-more:hover {
-  background-color: #780000;
-  border-color: #780000;
+  background-color: #7f0000;
+  border-color: #7f0000;
   color: var(--color-White);
 }
 
@@ -4230,7 +4230,7 @@ h3[class*=card-title]>a:hover {
 }
 
 .slide-cta-collector::after {
-  background: linear-gradient(270deg, #B7927A 18.33%, rgba(183, 146, 122, 0) 70.82%);
+  background: linear-gradient(270deg, #ba9780 18.33%, rgba(183, 146, 122, 0) 70.82%);
   width: 100%;
   height: 100%;
   position: absolute;
